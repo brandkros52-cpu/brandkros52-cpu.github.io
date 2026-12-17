@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <title>极光交易所 · Aurora Exchange</title>
+    <meta name="description" content="极光交易所：顶级模型 API + 金融知识库与交易工具层；延时行情免费、实时需授权数据源；矢量与设备像素比清晰渲染；模拟盘先行，实盘经持牌券商通道。" />
+    <meta name="theme-color" content="#e4e7ee" />
+    <link rel="icon" href="/site/assets/favicon.svg?v=5" type="image/svg+xml" />
+    <link rel="icon" href="/site/assets/favicon.png?v=5" type="image/png" />
+    <link rel="apple-touch-icon" href="/site/assets/brand/aurora-mark.png?v=5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem("yuheng.themePref");
+          var theme = pref === "dark" ? "dark" : "light";
+          if (pref === "auto") {
+            localStorage.setItem("yuheng.themePref", "light");
+            localStorage.setItem("yuheng.theme", "light");
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./page.css" />
+    <script type="module" src="./site-meta.js"></script>
+  </head>
+  <body>
+<div class="cv-bg" aria-hidden="true"></div>
+<canvas id="aurora-canvas" class="aurora-canvas" aria-hidden="true"></canvas>
+<div class="cv-noise" aria-hidden="true"></div>
+<div class="site">
+  <!-- LOCK: 冰铂浅白首屏。导航、标题、三市时钟已固定，禁止改回紫青训练场或其他叙事。 -->
+  <header class="nav nav-lock" id="nav">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="./assets/brand/aurora-mark.png" width="32" height="32" alt="极光交易所" />
+      <span class="brand-name">极光交易所</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">能力</a></li>
+      <li><a href="#passport">通行证</a></li>
+      <li><a href="#rails">通道</a></li>
+      <li><a href="#ai">极光AI</a></li>
+      <li><a href="#pricing">方案</a></li>
+    </ul>
+    <div class="nav-actions">
+      <label class="lang-wrap">
+        <span class="sr-only">Language</span>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+          <option value="bn">BN</option>
+          <option value="pt">PT</option>
+          <option value="ru">RU</option>
+          <option value="ur">UR</option>
+          <option value="id">ID</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+          <option value="vi">VI</option>
+          <option value="tr">TR</option>
+        </select>
+      </label>
+      <button type="button" class="btn btn-ghost" id="theme-toggle" aria-pressed="false">深色</button>
+      <button type="button" class="btn btn-ghost btn-magnetic" data-modal="download">下载客户端</button>
+      <a class="btn btn-ghost" href="/login">登录</a>
+      <a class="btn btn-primary" href="/login?next=/">进入交易台</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero hero-lock">
+      <div class="hero-copy">
+        <h1>你的优势从证据开始</h1>
+        <p class="hero-lead">
+          极光交易所不做无牌托管。用可验证通行证证明稳定，再连接 Interactive Brokers / Alpaca 持牌通道下单。冷酷桌面，真实成交。
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="/login?tab=register&next=/">开始挑战</a>
+          <a class="btn btn-ghost btn-lg btn-magnetic" href="#features">查看能力</a>
+          <button type="button" class="btn btn-ghost btn-lg btn-magnetic" data-modal="ai">体验极光 AI</button>
+        </div>
+        <div class="hero-trust">
+          <span>非托管资金</span>
+          <span>持牌券商执行</span>
+          <span>L1–L3 通行证</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mkt-strip mkt-hero" id="session-clocks" role="status" aria-live="polite">
+      <article class="mkt-chip live" data-m="a"><b>A股</b><span class="mkt-phase">交易中</span><time>11:00:42</time><em class="mkt-cd"><i>CST (UTC+8)</i><span>09:15 集合 · 09:30–11:30 · 13:00–15:00</span></em></article>
+      <article class="mkt-chip live" data-m="hk"><b>港股</b><span class="mkt-phase">交易中</span><time>11:00:42</time><em class="mkt-cd"><i>HKT (UTC+8)</i><span>09:30–12:00 · 13:00–16:00</span></em></article>
+      <article class="mkt-chip" data-m="us"><b>美股</b><span class="mkt-phase">休市</span><time>22:00:42</time><em class="mkt-cd"><i>EST</i><span>09:30–16:00 ET</span></em></article>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span><b>沪深300</b> 示意 <i class="up">+0.84%</i></span>
+        <span><b>恒生指数</b> 示意 <i class="down">-0.31%</i></span>
+        <span><b>纳斯达克</b> 示意 <i class="up">+1.12%</i></span>
+        <span><b>AAPL</b> 跳动中</span>
+        <span><b>免费</b> 延时约 15 分钟</span>
+        <span><b>Pro</b> 实时授权数据源</span>
+        <span><b>沪深300</b> 示意 <i class="up">+0.84%</i></span>
+        <span><b>恒生指数</b> 示意 <i class="down">-0.31%</i></span>
+        <span><b>纳斯达克</b> 示意 <i class="up">+1.12%</i></span>
+        <span><b>AAPL</b> 跳动中</span>
+        <span><b>免费</b> 延时约 15 分钟</span>
+        <span><b>Pro</b> 实时授权数据源</span>
+      </div>
+    </div>
+
+    <section class="section expect" id="expect" data-reveal>
+      <div class="expect-head">
+        <div class="section-head">
+          <p class="section-label">预期</p>
+          <h2>先对齐这四点</h2>
+          <p>不承诺做不到的事。边界写清，产品才可信。</p>
+        </div>
+        <svg class="expect-spark" viewBox="0 0 168 56" aria-hidden="true">
+          <path class="expect-spark-fill" d="M4 46 L28 42 L46 44 L72 32 L90 34 L118 20 L148 12 L164 8 V52 H4 Z" />
+          <path class="expect-spark-line" d="M4 46 L28 42 L46 44 L72 32 L90 34 L118 20 L148 12 L164 8" />
+        </svg>
+      </div>
+      <ol class="expect-list">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>极光 AI</h3>
+            <p>从零训练出 ChatGPT / Claude 量级模型不现实。我们接入顶级模型 API，再叠加金融知识库、交易工具调用层与 Agent 编排——金融场景可以比通用助手更深。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>行情同频</h3>
+            <p>实时行情必须采购授权数据源，否则只能做延时约 15 分钟。真实资金交易还需券商牌照或合作通道。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>清晰渲染</h3>
+            <p>没有单独的「8K 模式」。界面矢量绘制，图表按设备像素比渲染，任何分辨率都清晰。</p>
+          </div>
+        </li>
+        <li>
+          <span>04</span>
+          <div>
+            <h3>开源与原创</h3>
+            <p>开源库可直接用，上线前核对许可证。竞品功能只能自研同类能力，不能照搬代码与素材。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="sessions" data-reveal>
+      <div class="section-head">
+        <p class="section-label">时段</p>
+        <h2>按当地时间严格执行</h2>
+        <p>节假日与半日市由交易日历处理。首屏三市时钟显示当地时间，以及此刻是交易中还是休市。</p>
+      </div>
+      <div class="session-table" role="table">
+        <div class="st-head" role="row">
+          <span>市场</span><span>盘前 / 集合</span><span>连续交易</span><span>收盘 / 盘后</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>A股</b><small>北京时间</small></span>
+          <span>9:15–9:25</span>
+          <span>9:30–11:30，13:00–14:57</span>
+          <span>14:57–15:00 收盘竞价；科创/创业板 15:05–15:30 盘后</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>港股</b><small>香港时间</small></span>
+          <span>9:00–9:30</span>
+          <span>9:30–12:00，13:00–16:00</span>
+          <span>16:00–16:10 收市竞价</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>美股</b><small>美东时间</small></span>
+          <span>4:00–9:30 盘前</span>
+          <span>9:30–16:00</span>
+          <span>16:00–20:00 盘后</span>
+        </div>
+      </div>
+      <p class="session-note">美股常规时段对应北京时间：夏令时 21:30–04:00、冬令时 22:30–05:00。</p>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head" data-reveal>
+        <p class="section-label">能力</p>
+        <h2>四项分数，都能解释</h2>
+        <p>能力页不是一个圆环。四维各自有公式和原始输入。段位从低到高是新手、学徒、熟练、老练、稳定盈利。只有一维有数据时总分不超过 39，两维不超过 54。最低一维不到 40 分时，总分封顶在「熟练」。</p>
+      </div>
+      <div class="feat-grid quad" data-reveal>
+        <article>
+          <h3>规则掌握 · 25%</h3>
+          <p>一半看有效委托率，一半看滑点。成交价偏离委托价达到 1%，这一项记满罚分。</p>
+        </article>
+        <article>
+          <h3>心理成熟度 · 25%</h3>
+          <p>40% 非报复交易率，30% 盈亏持有期是否对称，30% 单票是否过度集中。平仓不足时这一维先标为不可用，不拿 0 分充数。</p>
+        </article>
+        <article>
+          <h3>策略有效性 · 20%</h3>
+          <p>一半是决策日志有没有写全，一半是盈亏比。卖出笔数不够时不计算。</p>
+        </article>
+        <article>
+          <h3>风控能力 · 30%</h3>
+          <p>权重最高。40% 看最大回撤（回撤到 20% 记零分），30% 单票集中度，30% 持有期对称度。单票超过 20% 开始扣分。</p>
+        </article>
+      </div>
+      <div class="section-head section-follow">
+        <h2>交易台里现在有的</h2>
+        <p>下面写的是软件里已经能打开的模块。期权链、做空数据、港股暗盘还没接上授权源，不放进清单。</p>
+      </div>
+      <div class="feat-grid">
+        <article><h3>行情与图表</h3><p>A 股、港股、美股、可转债、期货、外汇分栏。K 线按设备像素比绘制，支持分时到月线。十字光标吸附最近价。</p></article>
+        <article><h3>模拟撮合</h3><p>默认账本是模拟资金。委托进撮合引擎，遵守涨跌停、T+1 和交易时段。不经极光划转真钱。</p></article>
+        <article><h3>条件单与网格</h3><p>免费版同时 3 笔条件单。Pro 月卡 20 笔，年卡 50 笔，量化版 100 笔。网格交易从 Pro 起不限次数。</p></article>
+        <article><h3>复盘与龙虎榜</h3><p>交易复盘、龙虎榜从 Pro 开放。筹码分布、智能选股、动量轮动、多腿组合只在量化版。</p></article>
+        <article><h3>训练与心理</h3><p>免费可打 2 个训练关，Pro 起不限。心理历史免费看 30 天，Pro 一年，量化版十年。心理问答免费每天 2 次。</p></article>
+        <article><h3>自选、资讯、社区</h3><p>自选在登录后跟账户走，游客只留在这台浏览器。新闻、知识库、花园社区和排行榜都在侧栏里，不另收费。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="passport" data-reveal>
+      <div class="section-head">
+        <p class="section-label">通行证</p>
+        <h2>过关才发凭证</h2>
+        <p>这是一段隔离的模拟评估，不是券商牌照，也不承诺收益。触碰回撤、日亏或单票上限即终止。过关后签发可核验的凭证哈希。</p>
+      </div>
+      <div class="session-table" role="table">
+        <div class="st-head" role="row">
+          <span>档位</span><span>周期与资金</span><span>目标与红线</span><span>评估费</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>L1 试炼</b><small>15 个交易日</small></span>
+          <span>模拟资金 20 万</span>
+          <span>目标 +5%。最大回撤 6%，单日亏损 2.5%，单票仓位 50%，至少 8 个有成交的交易日。</span>
+          <span>¥99</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>L2 标准</b><small>30 个交易日</small></span>
+          <span>模拟资金 100 万</span>
+          <span>目标 +8%。最大回撤 8%，单日亏损 3%，单票仓位 40%，至少 15 个有成交的交易日。</span>
+          <span>¥299</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>L3 职业</b><small>45 个交易日</small></span>
+          <span>模拟资金 50 万</span>
+          <span>目标 +10%。最大回撤 6%，单日亏损 2.5%，单票仓位 35%，至少 25 个有成交的交易日。</span>
+          <span>¥799</span>
+        </div>
+      </div>
+      <p class="session-note">评估费和下面的会员订阅是两笔钱。凭证只证明这段模拟成绩，不能当成投资建议或开户许可。</p>
+      <p class="session-note"><a class="btn btn-primary" href="/passport">打开通行证控制台</a></p>
+    </section>
+
+    <section class="section" id="rails" data-reveal>
+      <div class="section-head">
+        <p class="section-label">通道</p>
+        <h2>真钱不经过极光</h2>
+        <p>默认关闭实盘通道。打开之后，订单交给持牌券商账户，资金留在券商。极光不托管、不做无牌撮合。</p>
+      </div>
+      <div class="quant-row">
+        <article class="quant-card">
+          <h3>模拟盘 · 默认</h3>
+          <p>安装后就是这条。委托、持仓、盈亏都在模拟账本里。邀请双方各得 50 万模拟资金。这条通道不需要券商账户。</p>
+        </article>
+        <article class="quant-card">
+          <h3>Interactive Brokers</h3>
+          <p>适配器已接上。环境变量 REAL_BROKER 默认 off。设为 ibkr 且 IBKR_PAPER=1 时只做纸面校验。真钱网关要另填 IBKR_GATEWAY_URL，不会随安装自动打开。</p>
+        </article>
+        <article class="quant-card">
+          <h3>Alpaca · 备用</h3>
+          <p>同一套通道接口的第二家券商。默认不启用。密钥留在服务器环境里，不写进页面，也不进客户端安装包。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="quant" data-reveal>
+      <div class="section-head">
+        <p class="section-label">量化</p>
+        <h2>研究台额度</h2>
+        <p>回测和代码沙箱免费也能跑通一次。多因子、配对、智能选股和动量轮动只在量化版。</p>
+      </div>
+      <div class="session-table" role="table">
+        <div class="st-head" role="row">
+          <span>工具</span><span>免费</span><span>Pro</span><span>量化版</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>策略回测</b><small>次/天</small></span>
+          <span>3</span><span>月卡 10 · 年卡 20</span><span>不限</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>代码沙箱</b><small>次/天</small></span>
+          <span>3</span><span>月卡 5 · 年卡 10</span><span>不限</span>
+        </div>
+        <div class="st-row" role="row">
+          <span><b>多因子 / 配对 / 选股 / 轮动</b></span>
+          <span>不可用</span><span>不可用</span><span>不限</span>
+        </div>
+      </div>
+      <p class="session-note">回测会计入成本、滑点和 A 股 T+1。从模拟切到实盘之前，通道必须已经打开，并且每一笔真钱单都要再确认一次。</p>
+    </section>
+
+    <section class="cta-band ai-band" id="ai" data-reveal>
+      <h2>极光 AI</h2>
+      <p>接入现成的模型接口，再加上金融检索和工具调用。不从零训练一个通用大模型。查行情、看持仓、跑回测可以自动做；下单和资金必须弹窗，并受限额约束。</p>
+      <ul class="ai-points">
+        <li>入口在交易台命令栏，<kbd>Cmd</kbd>+<kbd>K</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd></li>
+        <li>对话：免费每天 5 次，Pro 月卡 50 次，年卡 100 次，量化版 200 次</li>
+        <li>多智能体投研：免费每天 1 次，Pro 月卡 5 次，年卡 10 次，量化版 30 次</li>
+        <li>心理问答另计：免费每天 2 次，Pro 月卡 20 次，年卡 40 次，量化版 100 次</li>
+      </ul>
+      <button type="button" class="btn btn-primary" data-modal="ai">打开说明</button>
+      <a class="btn btn-ghost" href="/aurax">进入极光 AI</a>
+    </section>
+
+    <section class="section" id="pricing" data-reveal>
+      <div class="section-head">
+        <p class="section-label">方案</p>
+        <h2>会员价格</h2>
+        <p>人民币订阅，和通行证评估费分开付。过期回到免费版，不需要人工降级。实时 Level-2 仍取决于数据商授权，订阅本身不自动变成实时行情。</p>
+      </div>
+      <div class="pricing pricing-5">
+        <article class="price-card">
+          <h3>免费</h3>
+          <p class="amount">¥0</p>
+          <ul>
+            <li>模拟交易不限次数</li>
+            <li>条件单同时 3 笔</li>
+            <li>训练关卡 2 个</li>
+            <li>极光 AI 每天 5 次</li>
+            <li>能力曲线保留 7 天</li>
+          </ul>
+          <a class="btn btn-ghost" href="/login">注册</a>
+        </article>
+        <article class="price-card featured">
+          <h3>Pro · 月</h3>
+          <p class="amount">¥29</p>
+          <ul>
+            <li>条件单 20 笔</li>
+            <li>训练关卡不限</li>
+            <li>网格、复盘、龙虎榜</li>
+            <li>极光 AI 每天 50 次</li>
+            <li>能力曲线 90 天</li>
+          </ul>
+          <a class="btn btn-white" href="/welcome">去开通</a>
+        </article>
+        <article class="price-card">
+          <h3>Pro · 年</h3>
+          <p class="amount">¥199</p>
+          <ul>
+            <li>条件单 50 笔</li>
+            <li>回测每天 20 次</li>
+            <li>极光 AI 每天 100 次</li>
+            <li>多智能体每天 10 次</li>
+            <li>能力曲线 180 天</li>
+          </ul>
+          <a class="btn btn-ghost" href="/welcome">去开通</a>
+        </article>
+        <article class="price-card">
+          <h3>量化 · 月</h3>
+          <p class="amount">¥59</p>
+          <ul>
+            <li>条件单 100 笔</li>
+            <li>回测与沙箱不限</li>
+            <li>多因子、配对、选股、轮动</li>
+            <li>筹码分布与多腿组合</li>
+            <li>极光 AI 每天 200 次</li>
+          </ul>
+          <a class="btn btn-ghost" href="/quant">看量化台</a>
+        </article>
+        <article class="price-card">
+          <h3>量化 · 年</h3>
+          <p class="amount">¥399</p>
+          <ul>
+            <li>与量化月卡同一套工具</li>
+            <li>心理历史保留 10 年</li>
+            <li>业绩历史保留 10 年</li>
+            <li>能力曲线保留 730 天</li>
+            <li>多智能体每天 30 次</li>
+          </ul>
+          <a class="btn btn-ghost" href="/welcome">去开通</a>
+        </article>
+      </div>
+      <p class="session-note">业绩历史：免费 30 天，Pro 一年，量化版十年。延时行情约 15 分钟，不随付费自动升级成实时。</p>
+    </section>
+
+    <section class="section" id="downloads" data-reveal>
+      <div class="section-head">
+        <p class="section-label">下载</p>
+        <h2>多端</h2>
+        <p>Windows / macOS 桌面端；移动端 Capacitor。iOS 须 TestFlight 或 App Store。</p>
+      </div>
+      <div class="dl-brand-row">
+        <img class="dl-lockup" src="./assets/brand/aurora-logo.png" width="180" height="121" alt="极光交易所 Aurora Exchange" />
+        <div class="dl-qr-pair">
+          <figure>
+            <img src="./assets/brand/qr-site.png" width="112" height="112" alt="官网二维码" />
+            <figcaption>扫码进官网</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/brand/qr-download.png" width="112" height="112" alt="下载页二维码" />
+            <figcaption>扫码下载 APK</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="book-grid">
+        <a class="price-card" href="https://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/AuroraExchange-Setup.exe"><h3>Windows</h3><p>Setup.exe</p></a>
+        <a class="price-card" href="https://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/aurora-exchange.apk" download="aurora-exchange.apk"><h3>Android</h3><p>APK 直装</p></a>
+        <a class="price-card" href="/download"><h3>macOS / iOS</h3><p>签名就绪后开放</p></a>
+        <a class="price-card" href="/welcome"><h3>Web</h3><p>浏览器即开</p></a>
+      </div>
+    </section>
+
+    <section class="cta-band" data-reveal>
+      <h2>先对齐预期，再深度交易</h2>
+      <p>延时可先用；实时与实盘等授权与牌照就绪。从模拟盘开始。</p>
+      <a class="btn btn-primary btn-lg" href="/login?next=/">进入交易台</a>
+      <button type="button" class="btn btn-ghost btn-lg" data-modal="download">下载客户端</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 极光交易所 Aurora Exchange</div>
+    <nav>
+      <a href="#features">能力</a><a href="#passport">通行证</a><a href="#rails">通道</a><a href="#quant">量化</a><a href="#pricing">方案</a><a href="/login">登录</a><a href="/welcome">交易台</a>
+      <a href="/site/terms.html">协议</a><a href="/site/privacy.html">隐私</a>
+    </nav>
+  </footer>
+  <p class="legal-note">极光交易所当前以模拟交易与工具层为主。实时行情依赖持牌数据商授权；真实资金交易须经持牌券商或合作通道，极光不提供无牌经纪或资金托管。过往成绩不代表未来收益。开源组件上线前核对许可证。</p>
+</div>
+
+<div id="site-modal" class="site-modal" hidden>
+  <div class="site-modal-backdrop" data-close-modal></div>
+  <div class="site-modal-panel" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
+    <button type="button" class="site-modal-x" data-close-modal aria-label="关闭">×</button>
+    <h3 id="site-modal-title">提示</h3>
+    <div id="site-modal-body" class="site-modal-body"></div>
+  </div>
+</div>
+<script src="./site-motion.js" defer></script>
+<script src="./site-aurora.js?v=5" defer></script>
+<script src="./site-i18n.js" defer></script>
+  </body>
+</html>

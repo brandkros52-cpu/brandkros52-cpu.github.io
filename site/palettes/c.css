@@ -1,0 +1,12 @@
+:root{
+--bg-base:#0a0a0c;--bg-deep:#060607;--bg-surface:#131316;--bg-raised:#1a1a1f;--bg-hover:#24242b;
+--glass-bg:rgba(26,26,31,.66);--glass-bg-strong:rgba(16,16,19,.9);--glass-bg-bar:#101013;
+--brand-from:#d4a95c;--brand-to:#e8c98a;--brand:#d4a95c;--text-on-brand:#1a1408;
+--brand-soft:rgba(212,169,92,.16);--brand-glow:rgba(212,169,92,.4);
+--gradient-brand:linear-gradient(135deg,#d4a95c,#e8c98a);
+--gradient-brand-soft:linear-gradient(135deg,rgba(212,169,92,.18),rgba(232,201,138,.14));
+--beam-light:#e8c98a;--beam-deep:#8a6a2f;--beam-cyan:#d4a95c;
+--beam-soft:rgba(232,201,138,.42);--beam-mid:rgba(212,169,92,.28);
+--info:#e8c98a;--shadow-brand:0 8px 28px rgba(212,169,92,.26);
+--gold:#e8c98a;--up:#e15b64;--down:#3ecf8e;
+}

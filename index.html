@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 站内自己做中英切换，必须挡住浏览器自动翻译（否则切到英文后
+         浏览器会再翻回中文，把 Quant 译成「量子」、Tape 译成「磁带」）。 -->
+    <meta name="google" content="notranslate" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <!-- 高 DPI / 高刷：跟设备像素与 120/144Hz 合成节奏对齐，不强制改物理分辨率 -->
+    <meta name="color-scheme" content="dark light" />
+
+    <meta name="theme-color" content="#E5E5EA" />
+    <meta name="description" content="极光交易所 — 实时行情、财经资讯与虚拟资金模拟交易" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png?v=6" />
+    <!-- iOS 添加到主屏用 180×180 且不能有透明通道，单独一张 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="极光交易所" />
+    <!-- 冰铂浅底：避免启动瞬间黑闪 -->
+    <style>html,body{background:#e5e5ea;margin:0}</style>
+    <title>极光交易所</title>
+    <script type="module" crossorigin src="/assets/index-B7Vj_yZM.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CvWQvN_w.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <!-- 背景光束层：首屏 Hero 那两束斜光，登录后沿用同一套。
+         刻意放在 #root 之外：它只跟主题有关、跟路由无关，React 每 3 秒
+         轮询重渲染时完全不会碰它，/login、/download 这类壳外页面也同样
+         有背景。两个 <i> 就是左上 / 右上两束，样式见 global.css。 -->
+    <div class="beams" aria-hidden="true">
+      <i></i><i></i>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>

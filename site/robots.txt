@@ -1,0 +1,10 @@
+# 极光交易所：整站可抓取。权威官网入口见下方 Sitemap。
+User-agent: *
+Allow: /
+
+# 后台与接口不进索引
+Disallow: /api/
+Disallow: /admin
+Disallow: /downloads/
+
+Sitemap: https://brandkros52-cpu.github.io/site/

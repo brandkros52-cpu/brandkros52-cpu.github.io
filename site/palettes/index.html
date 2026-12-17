@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>极光交易所 · 配色方案四选一</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    background: #050507;
+    color: #e8eefc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { margin: 0 0 22px; color: #8b96ad; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+
+  /* 每个面板用自己的调色板变量；下面的组件只认 var() */
+  .panel { border-radius: 22px; padding: 14px; border: 1px solid rgba(255,255,255,.08); }
+  .panel-head { display: flex; align-items: baseline; gap: 10px; margin: 0 4px 12px; }
+  .panel-head b { font-size: 15px; }
+  .panel-head span { font-size: 12px; color: var(--text-dim); }
+  .panel-head em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--text-dim); }
+
+  .app {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    min-height: 330px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-base);
+    border: 1px solid var(--divider);
+  }
+  .side { background: var(--bg-deep); padding: 12px 8px; display: flex; flex-direction: column; gap: 6px; }
+  .side span { padding: 7px 8px; border-radius: 8px; font-size: 11px; color: var(--text-dim); text-align: center; }
+  .side span.on { color: var(--text-main); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand-glow); }
+
+  .main { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs b, .tabs span { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--text-dim); }
+  .tabs b { background: var(--brand); color: var(--on-brand); box-shadow: 0 6px 18px var(--brand-glow); }
+
+  .card { border-radius: 14px; background: var(--bg-surface); border: 1px solid var(--divider); padding: 12px 14px; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; }
+  .price-row .name { font-size: 13px; font-weight: 650; }
+  .price-row .code { font-size: 10px; color: var(--text-dim); margin-left: 6px; }
+  .price { font-size: 24px; font-weight: 750; color: var(--up); font-variant-numeric: tabular-nums; }
+  .chg { font-size: 11.5px; font-weight: 650; padding: 2px 8px; border-radius: 7px; }
+  .chg.up { color: var(--up); background: var(--up-soft); }
+  .chg.down { color: var(--down); background: var(--down-soft); }
+
+  .chart { margin-top: 8px; }
+  .chart svg { width: 100%; height: 92px; display: block; }
+
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { border: none; border-radius: 10px; padding: 9px 18px; font-size: 12.5px; font-weight: 650; cursor: pointer; }
+  .btn.primary { background: var(--gradient-brand); color: var(--on-brand); box-shadow: 0 8px 22px var(--brand-glow); }
+  .btn.ghost { background: transparent; color: var(--text-main); border: 1px solid var(--divider-strong); }
+
+  .ai { display: flex; gap: 8px; align-items: flex-start; }
+  .orb { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; background: var(--gradient-brand); box-shadow: 0 4px 14px var(--brand-glow); }
+  .bubble { font-size: 12px; line-height: 1.65; color: var(--text-dim); background: var(--bg-surface); border: 1px solid var(--divider); border-radius: 4px 12px 12px 12px; padding: 8px 11px; }
+  .bubble b { color: var(--text-main); }
+
+  /* ---- 四套调色板 ---- */
+  .pal-a {
+    --bg-base: #070b14; --bg-deep: #04070d; --bg-surface: #0d1421;
+    --divider: rgba(255,255,255,.07); --divider-strong: rgba(255,255,255,.14);
+    --text-main: #eef2fb; --text-dim: #9aa6bf; --on-brand: #fff;
+    --brand: #2f6bff; --brand-soft: rgba(47,107,255,.16); --brand-glow: rgba(47,107,255,.38);
+    --gradient-brand: linear-gradient(135deg, #2f6bff, #5b8cff);
+    --up: #ff5d6c; --up-soft: rgba(255,93,108,.14);
+    --down: #2ee8a0; --down-soft: rgba(46,232,160,.14);
+  }
+  .pal-b {
+    --bg-base: #04060d; --bg-deep: #020408; --bg-surface: #0a1020;
+    --divider: rgba(255,255,255,.07); --divider-strong: rgba(255,255,255,.14);
+    --text-main: #eef2fb; --text-dim: #9aa6bf; --on-brand: #041018;
+    --brand: #22d3ee; --brand-soft: rgba(34,211,238,.16); --brand-glow: rgba(34,211,238,.38);
+    --gradient-brand: linear-gradient(135deg, #22d3ee, #67e8f9);
+    --up: #ff4d6a; --up-soft: rgba(255,77,106,.14);
+    --down: #00d68f; --down-soft: rgba(0,214,143,.14);
+  }
+  .pal-c {
+    --bg-base: #0a0a0c; --bg-deep: #060607; --bg-surface: #131316;
+    --divider: rgba(255,255,255,.08); --divider-strong: rgba(255,255,255,.16);
+    --text-main: #f4f1ea; --text-dim: #a49c8d; --on-brand: #1a1408;
+    --brand: #d4a95c; --brand-soft: rgba(212,169,92,.16); --brand-glow: rgba(212,169,92,.34);
+    --gradient-brand: linear-gradient(135deg, #d4a95c, #e8c98a);
+    --up: #e15b64; --up-soft: rgba(225,91,100,.14);
+    --down: #3ecf8e; --down-soft: rgba(62,207,142,.14);
+  }
+  .pal-d {
+    --bg-base: #04100e; --bg-deep: #020a09; --bg-surface: #0a1a17;
+    --divider: rgba(255,255,255,.07); --divider-strong: rgba(255,255,255,.14);
+    --text-main: #e9f7f2; --text-dim: #8fb3a8; --on-brand: #04120d;
+    --brand: #10b981; --brand-soft: rgba(16,185,129,.16); --brand-glow: rgba(16,185,129,.36);
+    --gradient-brand: linear-gradient(135deg, #10b981, #34d399);
+    --up: #ff6b6b; --up-soft: rgba(255,107,107,.14);
+    --down: #34d399; --down-soft: rgba(52,211,153,.14);
+  }
+</style>
+</head>
+<body>
+  <h1>极光交易所 · 配色方案四选一</h1>
+  <p class="sub">同一个界面的四种配色。看完告诉我 A / B / C / D，我会把主色、卡片、按钮、涨跌色、图表、作品集全部按它统一。</p>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="panel pal-a">
+      <p class="panel-head"><b>A · 午夜蓝</b><span>专业终端</span><em>皇家蓝 / 近黑</em></p>
+      <div class="app">
+        <aside class="side"><span class="on">行情</span><span>AuraX</span><span>自选</span><span>量化</span><span>交易</span></aside>
+        <div class="main">
+          <div class="tabs"><b>涨幅</b><span>跌幅</span><span>成交额</span><span>期货</span></div>
+          <div class="card">
+            <div class="price-row"><span class="name">贵州茅台<span class="code">600519</span></span><span class="chg up">+1.24%</span></div>
+            <div class="price">1309.69</div>
+            <div class="chart">
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                <defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--brand)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--brand)" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24 L300,80 L0,80 Z" style="fill:url(#fa)"/>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24" style="fill:none;stroke:var(--brand);stroke-width:1.8"/>
+              </svg>
+            </div>
+            <div class="btns"><button class="btn primary">买入</button><button class="btn ghost">卖出</button></div>
+          </div>
+          <div class="ai"><i class="orb"></i><div class="bubble"><b>AuraX</b> · 现价处于 20 日区间 86% 位置，量能温和放大。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="panel pal-b">
+      <p class="panel-head"><b>B · 极光青</b><span>精修现有</span><em>电光青 / 深空</em></p>
+      <div class="app">
+        <aside class="side"><span class="on">行情</span><span>AuraX</span><span>自选</span><span>量化</span><span>交易</span></aside>
+        <div class="main">
+          <div class="tabs"><b>涨幅</b><span>跌幅</span><span>成交额</span><span>期货</span></div>
+          <div class="card">
+            <div class="price-row"><span class="name">贵州茅台<span class="code">600519</span></span><span class="chg up">+1.24%</span></div>
+            <div class="price">1309.69</div>
+            <div class="chart">
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                <defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--brand)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--brand)" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24 L300,80 L0,80 Z" style="fill:url(#fb)"/>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24" style="fill:none;stroke:var(--brand);stroke-width:1.8"/>
+              </svg>
+            </div>
+            <div class="btns"><button class="btn primary">买入</button><button class="btn ghost">卖出</button></div>
+          </div>
+          <div class="ai"><i class="orb"></i><div class="bubble"><b>AuraX</b> · 现价处于 20 日区间 86% 位置，量能温和放大。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="panel pal-c">
+      <p class="panel-head"><b>C · 石墨金</b><span>高级质感</span><em>香槟金 / 石墨</em></p>
+      <div class="app">
+        <aside class="side"><span class="on">行情</span><span>AuraX</span><span>自选</span><span>量化</span><span>交易</span></aside>
+        <div class="main">
+          <div class="tabs"><b>涨幅</b><span>跌幅</span><span>成交额</span><span>期货</span></div>
+          <div class="card">
+            <div class="price-row"><span class="name">贵州茅台<span class="code">600519</span></span><span class="chg up">+1.24%</span></div>
+            <div class="price">1309.69</div>
+            <div class="chart">
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                <defs><linearGradient id="fc" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--brand)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--brand)" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24 L300,80 L0,80 Z" style="fill:url(#fc)"/>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24" style="fill:none;stroke:var(--brand);stroke-width:1.8"/>
+              </svg>
+            </div>
+            <div class="btns"><button class="btn primary">买入</button><button class="btn ghost">卖出</button></div>
+          </div>
+          <div class="ai"><i class="orb"></i><div class="bubble"><b>AuraX</b> · 现价处于 20 日区间 86% 位置，量能温和放大。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D -->
+    <section class="panel pal-d">
+      <p class="panel-head"><b>D · 深海翡翠</b><span>机构风</span><em>翡翠绿 / 深青</em></p>
+      <div class="app">
+        <aside class="side"><span class="on">行情</span><span>AuraX</span><span>自选</span><span>量化</span><span>交易</span></aside>
+        <div class="main">
+          <div class="tabs"><b>涨幅</b><span>跌幅</span><span>成交额</span><span>期货</span></div>
+          <div class="card">
+            <div class="price-row"><span class="name">贵州茅台<span class="code">600519</span></span><span class="chg up">+1.24%</span></div>
+            <div class="price">1309.69</div>
+            <div class="chart">
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                <defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--brand)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--brand)" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24 L300,80 L0,80 Z" style="fill:url(#fd)"/>
+                <path d="M0,62 L25,56 L50,60 L75,44 L100,50 L125,34 L150,42 L175,26 L200,36 L225,20 L250,30 L275,16 L300,24" style="fill:none;stroke:var(--brand);stroke-width:1.8"/>
+              </svg>
+            </div>
+            <div class="btns"><button class="btn primary">买入</button><button class="btn ghost">卖出</button></div>
+          </div>
+          <div class="ai"><i class="orb"></i><div class="bubble"><b>AuraX</b> · 现价处于 20 日区间 86% 位置，量能温和放大。</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
