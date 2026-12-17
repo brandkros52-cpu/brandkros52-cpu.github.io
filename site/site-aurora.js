@@ -224,10 +224,10 @@
         openModal(
           "选择客户端",
           `<div class="modal-dl-grid">
-        <a class="modal-dl" href="https://121-41-45-2.sslip.io/downloads/aurora-exchange.apk" download="aurora-exchange.apk"><b>Android APK</b><span>直装</span></a>
-        <a class="modal-dl" href="https://121-41-45-2.sslip.io/downloads/AuroraExchange-Setup.exe"><b>Windows</b><span>Setup.exe</span></a>
-        <a class="modal-dl" href="https://121-41-45-2.sslip.io/download"><b>下载中心</b><span>平台识别 · PWA</span></a>
-        <a class="modal-dl" href="https://121-41-45-2.sslip.io/login?next=/"><b>Web 交易台</b><span>登录后进入</span></a>
+        <a class="modal-dl" href="https://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/aurora-exchange.apk" download="aurora-exchange.apk"><b>Android APK</b><span>直装</span></a>
+        <a class="modal-dl" href="https://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/AuroraExchange-Setup.exe"><b>Windows</b><span>Setup.exe</span></a>
+        <a class="modal-dl" href="/download"><b>下载中心</b><span>平台识别 · PWA</span></a>
+        <a class="modal-dl" href="/login?next=/"><b>Web 交易台</b><span>登录后进入</span></a>
       </div>`
         );
       } else if (key === "ai") {
@@ -235,7 +235,7 @@
           "极光 AI",
           `<p>顶级模型 API + 金融知识检索 + 工具层。入口 <kbd>Cmd</kbd>+<kbd>K</kbd>。</p>
        <p>查询自动执行；下单与资金须确认并受限额。</p>
-       <a class="btn btn-primary" href="https://121-41-45-2.sslip.io/login?next=/aurax">打开交易台</a>`
+       <a class="btn btn-primary" href="/login?next=/aurax">打开交易台</a>`
         );
       }
     });
