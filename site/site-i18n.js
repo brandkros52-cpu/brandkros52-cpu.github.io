@@ -190,8 +190,8 @@
         "Aurora does not offer unlicensed brokerage or custody. Live trading is executed by licensed firms (e.g. IBKR, Alpaca) under local regulation. Past performance is not indicative of future results.",
       "关闭": "Close",
       "提示": "Notice",
-      "直装 · https://121-41-45-2.sslip.iohttps://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/aurora-exchange.apk":
-        "Direct install · https://121-41-45-2.sslip.iohttps://github.com/brandkros52-cpu/brandkros52-cpu.github.io/releases/latest/download/aurora-exchange.apk",
+      "直装 · https://121-41-45-2.sslip.iohttps://121-41-45-2.sslip.io/downloads/aurora-exchange.apk":
+        "Direct install · https://121-41-45-2.sslip.iohttps://121-41-45-2.sslip.io/downloads/aurora-exchange.apk",
     },
     ja: {
       "能力": "機能",

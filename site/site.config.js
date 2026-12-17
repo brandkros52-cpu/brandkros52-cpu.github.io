@@ -11,14 +11,14 @@
  */
 export const SITE = {
   /** 正式域名，不带协议。留空表示"跟随当前访问地址"。 */
-  domain: 'brandkros52-cpu.github.io',
+  domain: '121-41-45-2.sslip.io',
   /**
    * 唯一官网入口（绝对地址）。所有对外链接、二维码、canonical 都指向这里。
    * 不要改成临时隧道域名；页面正文内容与此无关。
    */
-  siteUrl: 'https://brandkros52-cpu.github.io/site/',
+  siteUrl: 'https://121-41-45-2.sslip.io/site/',
   /** 软件 / API 根（不含 /site）。 */
-  appUrl: 'https://brandkros52-cpu.github.io',
+  appUrl: 'https://121-41-45-2.sslip.io',
   /** 备案号，例如 "京ICP备2026000000号-1"。留空则页脚不显示那一行。 */
   icp: '',
   /** 站点名，写进 og:site_name 与结构化数据。 */
